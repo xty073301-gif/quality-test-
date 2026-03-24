@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职场客户识别力测试 | 质量文化课</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "Press Start 2P", sans-serif;
+        }
+        body {
+            background: #0f172a;
+            background-image: 
+                linear-gradient(rgba(16, 23, 42, 0.9), rgba(16, 23, 42, 0.9)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(56, 189, 248, 0.05) 2px, rgba(56, 189, 248, 0.05) 4px);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid #38bdf8;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3), 0 4px 12px rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+        }
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+            text-align: center;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 0 #0ea5e9, 4px 4px 0 rgba(14, 165, 233, 0.3);
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: monospace;
+        }
+        .question {
+            display: none;
+            margin-bottom: 24px;
+        }
+        .question.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .q-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 16px;
+            padding-left: 8px;
+            border-left: 3px solid #38bdf8;
+        }
+        .option {
+            display: block;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border: 2px solid #334155;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(51, 65, 85, 0.4);
+            color: #cbd5e1;
+            font-size: 14px;
+            box-shadow: inset 0 0 0 0 transparent;
+        }
+        .option:hover {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            color: #e2e8f0;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+        }
+        .option.selected {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.2);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), inset 0 0 4px rgba(56, 189, 248, 0.2);
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #0284c7, 0 6px 12px rgba(14, 165, 233, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            box-shadow: 0 2px 0 #0284c7, 0 4px 8px rgba(14, 165, 233, 0.4);
+            transform: translateY(2px);
+        }
+        .btn:disabled {
+            background: #334155;
+            box-shadow: 0 4px 0 #1e293b;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .result {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+        .result-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 16px;
+            text-shadow: 2px 2px 0 #0ea5e9;
+        }
+        .result-desc {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .result-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            border-radius: 16px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+        .share-tip {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 20px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">职场客户识别力测试</div>
+        <div class="subtitle">质量文化课 | 测测你能否精准满足「客户需求」</div>
+
+        <!-- 问题1 -->
+        <div class="question active" data-index="0">
+            <div class="q-title">1. 领导让你做一份项目报告，你会先做什么？</div>
+            <label class="option" data-score="1">A. 直接打开文档开始写</label>
+            <label class="option" data-score="3">B. 先问清报告要求、截止时间和核心目标</label>
+            <label class="option" data-score="2">C. 找一份旧模板直接套用</label>
+        </div>
+
+        <!-- 问题2 -->
+        <div class="question" data-index="1">
+            <div class="q-title">2. 遇到不会的工作问题，你会怎么处理？</div>
+            <label class="option" data-score="2">A. 自己闷头查资料，半天没进展</label>
+            <label class="option" data-score="3">B. 先梳理问题，再向同事/领导请教并同步进度</label>
+            <label class="option" data-score="1">C. 假装不会，等别人来解决</label>
+        </div>
+
+        <!-- 问题3 -->
+        <div class="question" data-index="2">
+            <div class="q-title">3. 写求职简历时，你会重点突出什么？</div>
+            <label class="option" data-score="2">A. 把所有经历都列出来，显得很丰富</label>
+            <label class="option" data-score="3">B. 筛选与岗位匹配的经历，强调能力匹配度</label>
+            <label class="option" data-score="1">C. 随便凑字数，只要看起来饱满</label>
+        </div>
+
+        <!-- 问题4 -->
+        <div class="question" data-index="3">
+            <div class="q-title">4. 开会时你通常会怎么做？</div>
+            <label class="option" data-score="1">A. 低头玩手机，偶尔听两句</label>
+            <label class="option" data-score="2">B. 认真听，但不发表意见</label>
+            <label class="option" data-score="3">C. 记录重点，主动发言并反馈自己的理解</label>
+        </div>
+
+        <!-- 问题5 -->
+        <div class="question" data-index="4">
+            <div class="q-title">5. 接到新任务后，你会如何推进？</div>
+            <label class="option" data-score="1">A. 等领导催了再开始做</label>
+            <label class="option" data-score="3">B. 制定计划，拆分节点，按时交付并同步进度</label>
+            <label class="option" data-score="2">C. 想到哪做到哪，最后赶工完成</label>
+        </div>
+
+        <button class="btn" id="nextBtn" onclick="nextQuestion()">下一题</button>
+
+        <!-- 结果页 -->
+        <div class="result" id="result">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-tag" id="resultTag"></div>
+            <div class="result-desc" id="resultDesc"></div>
+            <button class="btn" onclick="restartTest()">重新测试</button>
+            <div class="share-tip">👉 分享到朋友圈，看看谁是「职场客户识别大师」！#质量文化职场生存法则#</div>
+        </div>
+    </div>
+
+    <script>
+        let currentQ = 0;
+        let totalScore = 0;
+        const totalQ = 5;
+        const questions = document.querySelectorAll('.question');
+        const nextBtn = document.getElementById('nextBtn');
+        const resultPage = document.getElementById('result');
+
+        // 选项点击事件
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const parent = this.parentElement;
+                parent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                nextBtn.disabled = false;
+            });
+        });
+
+        // 下一题
+        function nextQuestion() {
+            const current = questions[currentQ];
+            const selected = current.querySelector('.option.selected');
+            if (!selected) return;
+
+            totalScore += parseInt(selected.dataset.score);
+            current.classList.remove('active');
+
+            currentQ++;
+            if (currentQ < totalQ) {
+                questions[currentQ].classList.add('active');
+                nextBtn.disabled = true;
+                if (currentQ === totalQ - 1) {
+                    nextBtn.textContent = '查看结果';
+                }
+            } else {
+                showResult();
+            }
+        }
+
+        // 显示结果
+        function showResult() {
+            nextBtn.style.display = 'none';
+            resultPage.style.display = 'block';
+            
+            const resultTitle = document.getElementById('resultTitle');
+            const resultTag = document.getElementById('resultTag');
+            const resultDesc = document.getElementById('resultDesc');
+            
+            if (totalScore >= 13) {
+                resultTitle.textContent = '🎉 职场客户识别大师';
+                resultTag.textContent = '核心能力拉满';
+                resultDesc.textContent = '你精准把握了职场「客户需求」：主动沟通、结果导向、细节拉满！无论是试用期还是求职，都能快速脱颖而出，成为团队里靠谱的核心成员。';
+            } else if (totalScore >= 9) {
+                resultTitle.textContent = '📈 稳健潜力股';
+                resultTag.textContent = '基础能力在线';
+                resultDesc.textContent = '你有不错的职场意识，偶尔会被动或忽略细节。只要多主动同步进度、关注沟通效率，就能顺利熬过试用期，稳步成长。';
+            } else {
+                resultTitle.textContent = '⚠️ 试用期预警';
+                resultTag.textContent = '学生思维待转变';
+                resultDesc.textContent = '你还在用学生思维应对职场，容易踩中「被动、沟通差、细节粗心」的雷区。需要快速补上「主动识别需求」这一课，才能避免试用期翻车。';
+            }
+        }
+
+        // 重新测试
+        function restartTest() {
+            currentQ = 0;
+            totalScore = 0;
+            nextBtn.style.display = 'block';
+            nextBtn.textContent = '下一题';
+            nextBtn.disabled = true;
+            resultPage.style.display = 'none';
+            questions.forEach(q => q.classList.remove('active'));
+            questions[0].classList.add('active');
+            document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        }
+    </script>
+</body>
+</html>
